@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <style>
+    body { width: 360px; margin: 0; padding: 14px; background: #141414; color: #f4f4f5; font-family: "Segoe UI", system-ui, sans-serif; font-size: 13px; }
+    h1 { font-size: 15px; margin: 0 0 10px; display: flex; align-items: center; gap: 8px; }
+    h1 img { width: 22px; height: 22px; border-radius: 6px; }
+    label { display: block; font-size: 10.5px; color: #96969b; margin: 8px 0 3px; text-transform: uppercase; letter-spacing: .5px; }
+    input, textarea { width: 100%; box-sizing: border-box; background: #212121; border: 1px solid rgba(255,255,255,.1); border-radius: 9px; color: #f4f4f5; padding: 7px 9px; font: inherit; outline: none; }
+    textarea { min-height: 52px; resize: vertical; }
+    .row { display: flex; gap: 6px; margin-top: 10px; }
+    button { flex: 1; border: 1px solid rgba(255,255,255,.1); background: #242424; color: #f4f4f5; border-radius: 9px; padding: 8px; font: inherit; cursor: pointer; }
+    button.primary { background: linear-gradient(135deg, #d9bcf5, #b58cf7 48%, #ec8fc4); color: #1a1024; border: 0; font-weight: 600; }
+    #status { color: #96969b; font-size: 11px; margin-top: 8px; min-height: 14px; }
+    pre#reply { white-space: pre-wrap; background: #1b1b1c; border: 1px solid rgba(255,255,255,.08); border-radius: 10px; padding: 9px; max-height: 190px; overflow: auto; margin: 8px 0 0; font-family: inherit; font-size: 12px; line-height: 1.45; display: none; }
+  </style>
+</head>
+<body>
+  <h1><img src="icon-192.png" alt="" /> Adria</h1>
+  <label>Servidor</label>
+  <input id="server" placeholder="https://tu-pc.tailXXXX.ts.net:8443" />
+  <label>Token (Ajustes → o data/.ui-token)</label>
+  <input id="token" placeholder="token de Adria" />
+  <label>¿Qué quieres hacer con esta página?</label>
+  <textarea id="prompt">Resume esta página y dime lo más importante.</textarea>
+  <div class="row">
+    <button id="save">Guardar</button>
+    <button id="open">Abrir Adria</button>
+    <button id="send" class="primary">Preguntar</button>
+  </div>
+  <div id="status"></div>
+  <pre id="reply"></pre>
+  <script src="popup.js"></script>
+</body>
+</html>

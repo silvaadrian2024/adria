@@ -1,0 +1,392 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="adria-token" content="__ADRIA_TOKEN__" />
+  <meta name="theme-color" content="#0a0b0e" />
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="/icon-192.png" />
+  <title>Adria</title>
+  <link rel="stylesheet" href="/app.css" />
+</head>
+<body>
+  <div class="app">
+    <!-- Rail -->
+    <aside class="rail">
+      <div class="brand" title="Adria">
+        <img src="/avatar.png" alt="Adria" />
+      </div>
+      <nav class="rail-nav">
+        <button class="rail-btn" data-tab="chat" title="Chat" aria-label="Chat">
+          <svg viewBox="0 0 24 24"><path d="M4 4h16v12H8l-4 4V4Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
+        </button>
+        <button class="rail-btn" data-tab="files" title="Archivos" aria-label="Archivos">
+          <svg viewBox="0 0 24 24"><path d="M3 6h6l2 2h10v10H3V6Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
+        </button>
+        <button class="rail-btn" data-tab="todos" title="Tareas" aria-label="Tareas">
+          <svg viewBox="0 0 24 24"><path d="m4 12 4 4 12-12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 20h12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        </button>
+        <button class="rail-btn" data-tab="memory" title="Memoria" aria-label="Memoria">
+          <svg viewBox="0 0 24 24"><path d="M12 3a4 4 0 0 1 4 4v1a3 3 0 0 1 0 6v1a4 4 0 0 1-8 0v-1a3 3 0 0 1 0-6V7a4 4 0 0 1 4-4Z" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+        </button>
+        <button class="rail-btn" data-tab="skills" title="Skills" aria-label="Skills">
+          <svg viewBox="0 0 24 24"><path d="M12 3l2.5 5.5L20 11l-5.5 2.5L12 19l-2.5-5.5L4 11l5.5-2.5L12 3Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+        </button>
+        <button class="rail-btn" data-tab="agenda" title="Agenda" aria-label="Agenda">
+          <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M3 10h18M8 3v4M16 3v4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+        </button>
+        <button class="rail-btn" data-tab="social" title="Redes" aria-label="Redes">
+          <svg viewBox="0 0 24 24"><circle cx="6" cy="12" r="2.6" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="18" cy="6" r="2.6" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="18" cy="18" r="2.6" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="m8.4 10.7 7.2-3.4M8.4 13.3l7.2 3.4" stroke="currentColor" stroke-width="1.7"/></svg>
+        </button>
+        <button class="rail-btn" data-action="code" title="Workspace de código" aria-label="Código">
+          <svg viewBox="0 0 24 24"><path d="m8 5-5 7 5 7M16 5l5 7-5 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <button class="rail-btn" data-action="browser" title="Navegador" aria-label="Navegador">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3Z" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+        </button>
+      </nav>
+      <div class="rail-spacer"></div>
+      <button class="rail-btn" data-tab="settings" title="Ajustes" aria-label="Ajustes">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M19.1 4.9 17 7M7 17l-2.1 2.1" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+      </button>
+      <div class="status-dot" id="statusDot" title="Estado"></div>
+    </aside>
+
+    <!-- Sessions -->
+    <aside class="sessions" id="sessionsPanel">
+      <div class="sessions-head">
+        <div class="sessions-title">Agentes</div>
+        <button class="icon-btn" id="newSession" title="Nuevo agente">+</button>
+      </div>
+      <div class="search">
+        <input id="sessionSearch" type="search" placeholder="Buscar sesión…" autocomplete="off" />
+      </div>
+      <div class="session-list" id="sessionList"></div>
+      <div class="sessions-foot">
+        <span id="workspaceLabel" class="workspace" title="Workspace"></span>
+      </div>
+    </aside>
+
+    <!-- Main -->
+    <main class="main">
+      <header class="topbar">
+        <button class="icon-btn sessions-toggle" id="sessionsToggle" title="Sesiones">☰</button>
+        <div class="topbar-title">
+          <h1 id="chatTitle">Nueva conversación</h1>
+          <span class="sub" id="chatSub">—</span>
+        </div>
+        <div class="chips">
+          <span id="usageChip" class="usage-chip"></span>
+          <select id="providerSelect" class="chip-select" title="Proveedor"></select>
+          <input id="modelInput" class="chip-input" spellcheck="false" title="Modelo" />
+          <select id="modeSelect" class="chip-select" title="Permisos">
+            <option value="readonly">readonly</option>
+            <option value="ask">ask</option>
+            <option value="auto">auto</option>
+            <option value="full">full</option>
+          </select>
+          <button class="icon-btn" id="terminalToggle" title="Terminal">&gt;_</button>
+        </div>
+      </header>
+
+      <section class="messages" id="messages" aria-live="polite">
+        <div class="empty" id="emptyState" hidden>
+          <div class="empty-mark">A</div>
+          <h2>¿Qué hacemos hoy?</h2>
+          <p>Adria puede leer y editar archivos, ejecutar comandos, buscar, recordar y delegar en subagentes.</p>
+          <div class="suggestions">
+            <button data-suggest="Revisa la estructura de este proyecto y hazme un resumen.">Resume el proyecto</button>
+            <button data-suggest="Ejecuta las pruebas y explícame qué falla.">Correr pruebas</button>
+            <button data-suggest="Busca TODOs y proponme un plan priorizado.">Buscar TODOs</button>
+          </div>
+        </div>
+      </section>
+
+      <footer class="composer">
+        <div class="attachments" id="pendingFiles" hidden></div>
+        <div class="voice-status" id="voiceStatus" hidden></div>
+        <div class="composer-box">
+          <textarea id="input" rows="1" placeholder="Escribe a Adria…  (Enter envía, Shift+Enter salto)" spellcheck="false"></textarea>
+          <div class="composer-actions">
+            <button class="btn ghost mic" id="attachBtn" title="Adjuntar archivos (fotos, PDF, documentos)">
+              <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M21 11.5 12.5 20a5 5 0 0 1-7-7l8.5-8.5a3.5 3.5 0 0 1 5 5L10.5 18a2 2 0 0 1-3-3L15 7.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <input type="file" id="fileInput" multiple hidden accept="image/*,.pdf,.txt,.md,.markdown,.csv,.tsv,.json,.jsonl,.xml,.html,.css,.js,.ts,.py,.docx,.pptx,.xlsx,.log,.yml,.yaml,.sql" />
+            <button class="btn ghost mic" id="voiceModeBtn" title="Modo conversación por voz (hablar y escuchar)">
+              <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+            </button>
+            <button class="btn ghost mic" id="micBtn" title="Dictar (voz)">
+              <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+            </button>
+            <button class="btn ghost" id="stopBtn" hidden>Detener</button>
+            <button class="btn primary" id="sendBtn">Enviar</button>
+          </div>
+        </div>
+        <div class="composer-hint" id="composerHint">modo ask · las acciones sensibles pedirán confirmación</div>
+      </footer>
+    </main>
+
+    <!-- Inspector -->
+    <aside class="inspector" id="inspector">
+      <div class="tabs" id="tabs">
+        <button class="tab active" data-panel="files">Archivos</button>
+        <button class="tab" data-panel="agenda">Agenda</button>
+        <button class="tab" data-panel="social">Redes</button>
+        <button class="tab" data-panel="team">Equipo</button>
+        <button class="tab" data-panel="flujos">Flujos</button>
+        <button class="tab" data-panel="mejora">Mejora</button>
+        <button class="tab" data-panel="todos">Tareas</button>
+        <button class="tab" data-panel="memory">Memoria</button>
+        <button class="tab" data-panel="skills">Skills</button>
+        <button class="tab" data-panel="plugins">Plugins</button>
+        <button class="tab" data-panel="settings">Ajustes</button>
+      </div>
+      <div class="panels">
+        <section class="panel active" data-panel="files">
+          <div class="panel-head">
+            <button class="crumb" id="fsUp" title="Subir">↰</button>
+            <span class="crumb-path" id="fsPath">.</span>
+            <button class="icon-btn small" id="fsRefresh" title="Refrescar">⟳</button>
+          </div>
+          <div class="file-list" id="fileList"></div>
+          <div class="editor" id="editor" hidden>
+            <div class="panel-head">
+              <span class="crumb-path" id="editorPath"></span>
+              <button class="icon-btn small" id="editorClose" title="Cerrar">✕</button>
+              <button class="btn tiny primary" id="editorSave">Guardar</button>
+            </div>
+            <textarea id="editorText" spellcheck="false"></textarea>
+          </div>
+        </section>
+
+        <section class="panel" data-panel="agenda">
+          <div class="panel-head">
+            <span class="crumb-path">Agenda personal</span>
+            <button class="icon-btn small" id="notifyBtn" title="Activar notificaciones">🔔</button>
+          </div>
+          <div class="agenda-add">
+            <input id="agendaTitle" placeholder="Título del evento" autocomplete="off" />
+            <input id="agendaStart" type="datetime-local" />
+            <input id="agendaNotes" placeholder="Notas (opcional)" autocomplete="off" />
+            <button class="btn tiny primary" id="agendaAdd">Agendar</button>
+          </div>
+          <div class="agenda-list" id="agendaList"></div>
+        </section>
+
+        <section class="panel" data-panel="social">
+          <div class="panel-head"><span class="crumb-path">Redes sociales</span></div>
+          <div class="social-form">
+            <select id="socialChannel">
+              <option value="instagram">Instagram</option>
+              <option value="facebook">Facebook</option>
+              <option value="x">X / Twitter</option>
+              <option value="tiktok">TikTok</option>
+              <option value="linkedin">LinkedIn</option>
+              <option value="youtube">YouTube</option>
+              <option value="whatsapp">WhatsApp</option>
+            </select>
+            <textarea id="socialContent" rows="3" placeholder="Escribe la publicación…" spellcheck="false"></textarea>
+            <input id="socialWhen" type="datetime-local" title="Programar (opcional)" />
+            <div class="social-actions">
+              <button class="btn tiny primary" id="socialSave">Guardar</button>
+              <span class="hint" id="socialHint">Sin programar = borrador</span>
+            </div>
+          </div>
+          <div class="social-list" id="socialList"></div>
+        </section>
+
+        <section class="panel" data-panel="team">
+          <div class="panel-head">
+            <span class="crumb-path">Canales del equipo</span>
+            <button class="icon-btn small" id="channelNew" title="Nuevo canal">＋</button>
+            <button class="icon-btn small" id="teamRefresh" title="Refrescar">⟳</button>
+          </div>
+          <div class="chan-tabs" id="chanTabs"></div>
+          <div class="chan-messages" id="chanMessages"></div>
+          <div class="memory-add">
+            <input id="chanInput" placeholder="Escribe al canal…" autocomplete="off" />
+            <button class="btn tiny primary" id="chanSend">Enviar</button>
+          </div>
+          <div class="panel-head"><span class="crumb-path">Agentes personalizados</span></div>
+          <div class="team-list" id="teamAgents"></div>
+          <div class="agenda-add">
+            <input id="teamName" placeholder="Nombre del agente" autocomplete="off" />
+            <input id="teamRole" placeholder="Rol (ej: Marketing)" autocomplete="off" />
+            <input id="teamInstructions" placeholder="Instrucciones del agente…" autocomplete="off" />
+            <button class="btn tiny primary" id="teamAdd">Crear agente</button>
+          </div>
+        </section>
+
+        <section class="panel" data-panel="flujos">
+          <div class="panel-head">
+            <span class="crumb-path">Workflows visuales</span>
+            <button class="icon-btn small" id="wfNew" title="Nuevo workflow">＋</button>
+            <button class="icon-btn small" id="wfRefresh" title="Refrescar">⟳</button>
+          </div>
+          <div class="workflow-list" id="workflowList" style="max-height:130px"></div>
+          <div class="wf-editor">
+            <div class="wf-row"><input id="wfName" placeholder="Nombre del workflow" autocomplete="off" /></div>
+            <div class="wf-row">
+              <select id="wfTriggerType">
+                <option value="manual">Manual</option>
+                <option value="schedule-every">Cada X minutos</option>
+                <option value="schedule-daily">Diario a las HH:MM</option>
+                <option value="webhook">Webhook</option>
+              </select>
+              <input id="wfTriggerValue" placeholder="" autocomplete="off" />
+            </div>
+            <div class="wf-hook" id="wfHookInfo"></div>
+            <div class="wf-canvas-wrap"><div class="wf-canvas" id="wfCanvas"><svg class="wf-links" id="wfLinks"></svg></div></div>
+            <div class="wf-row">
+              <button class="btn tiny" id="wfAddStep">＋ Paso</button>
+              <button class="btn tiny primary" id="wfSave">Guardar</button>
+              <button class="btn tiny" id="wfRun">Ejecutar</button>
+              <button class="btn tiny danger" id="wfDelete">Borrar</button>
+              <span class="hint" id="wfHint"></span>
+            </div>
+            <pre class="skill-body" id="wfResult" hidden style="max-height:180px"></pre>
+          </div>
+        </section>
+
+        <section class="panel" data-panel="mejora">
+          <div class="panel-head">
+            <span class="crumb-path">Código · v<span id="codeVersion">0</span></span>
+            <button class="icon-btn small" id="codeReview" title="Proponer mejoras de código">🧠</button>
+            <button class="icon-btn small" id="codeRestart" title="Reiniciar Adria">⏻</button>
+          </div>
+          <div class="workflow-list" id="codeList" style="max-height:230px"></div>
+          <div class="panel-head">
+            <span class="crumb-path">Automejora</span>
+            <button class="icon-btn small" id="evolveNow" title="Analizar conversaciones y aprender">✨</button>
+            <button class="icon-btn small" id="evolveRefresh" title="Refrescar">⟳</button>
+          </div>
+          <div class="workflow-list" id="insightList" style="max-height:none"></div>
+        </section>
+
+        <section class="panel" data-panel="todos">
+          <div class="panel-head"><span class="crumb-path">Tareas de la sesión</span></div>
+          <div class="todo-list" id="todoList"></div>
+        </section>
+
+        <section class="panel" data-panel="memory">
+          <div class="panel-head"><span class="crumb-path">Memoria a largo plazo</span></div>
+          <div class="memory-add">
+            <input id="memoryInput" placeholder="Guardar un recuerdo…" />
+            <button class="btn tiny" id="memoryAdd">＋</button>
+          </div>
+          <div class="memory-list" id="memoryList"></div>
+        </section>
+
+        <section class="panel" data-panel="skills">
+          <div class="panel-head"><span class="crumb-path">Skills instaladas</span></div>
+          <div class="skill-list" id="skillList"></div>
+          <div class="skill-body" id="skillBody" hidden></div>
+        </section>
+
+        <section class="panel" data-panel="plugins">
+          <div class="panel-head">
+            <span class="crumb-path">Marketplace de plugins</span>
+            <button class="icon-btn small" id="pluginsRefresh" title="Refrescar">⟳</button>
+          </div>
+          <div class="plugin-list" id="pluginList"></div>
+        </section>
+
+        <section class="panel" data-panel="settings">
+          <div class="panel-head"><span class="crumb-path">Ajustes</span></div>
+          <div class="settings" id="settingsBody"></div>
+        </section>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Navegador automático (misma UI en web, APK y escritorio) -->
+  <div class="browserws" id="browserWs" hidden>
+    <header class="br-head">
+      <button class="icon-btn small" id="brBack" title="Atrás">←</button>
+      <button class="icon-btn small" id="brReload" title="Recargar">⟳</button>
+      <input id="brUrl" placeholder="https://…" spellcheck="false" autocomplete="off" />
+      <button class="btn tiny primary" id="brGo">Ir</button>
+      <div class="br-tabs" id="brTabs"></div>
+      <button class="icon-btn small" id="brNewTab" title="Nueva pestaña">＋</button>
+      <button class="icon-btn small" id="brClose" title="Cerrar">✕</button>
+    </header>
+    <div class="br-view" id="brView">
+      <img id="brShot" alt="Vista del navegador" title="Haz clic para interactuar" hidden />
+      <div class="br-hint" id="brHint">Cargando navegador…</div>
+    </div>
+    <footer class="br-foot">
+      <input id="brType" placeholder="Escribe en el campo enfocado (Enter para enviar)…" autocomplete="off" spellcheck="false" />
+      <button class="btn tiny" id="brSend">Escribir</button>
+      <span class="br-status" id="brStatus"></span>
+    </footer>
+  </div>
+
+  <!-- Workspace de código -->
+  <div class="codews" id="codeWs" hidden>
+    <header class="cw-head">
+      <div class="cw-tabs" id="cwTabs"></div>
+      <div class="cw-actions">
+        <span class="cw-git" id="cwGit"></span>
+        <button class="btn tiny" id="cwAsk">Preguntar a Adria</button>
+        <button class="btn tiny primary" id="cwSave">Guardar</button>
+        <button class="icon-btn small" id="cwClose">✕</button>
+      </div>
+    </header>
+    <div class="cw-body">
+      <aside class="cw-tree" id="cwTree"></aside>
+      <div class="cw-editor">
+        <pre class="cw-lines" id="cwLines"></pre>
+        <div class="cw-code">
+          <pre class="cw-highlight" id="cwHighlight" aria-hidden="true"></pre>
+          <textarea class="cw-input" id="cwInput" spellcheck="false" autocomplete="off" wrap="off"></textarea>
+        </div>
+      </div>
+    </div>
+    <footer class="cw-status">
+      <span id="cwPath">—</span>
+      <span id="cwPos">1:1</span>
+      <span id="cwLang"></span>
+      <span id="cwDirty" class="cw-dirty"></span>
+    </footer>
+  </div>
+
+  <!-- Paleta de comandos / búsqueda rápida -->
+  <div class="palette" id="palette" hidden>
+    <div class="palette-card">
+      <input id="paletteInput" placeholder="Comando o archivo…" autocomplete="off" spellcheck="false" />
+      <div class="palette-list" id="paletteList"></div>
+    </div>
+  </div>
+
+  <!-- Selector de persona -->
+  <div class="modal" id="personaModal" hidden>
+    <div class="modal-card">
+      <h3>¿Quién se encarga?</h3>
+      <p class="modal-sub">Cada agente tiene su propio estilo y especialidad.</p>
+      <div class="persona-grid" id="personaGrid"></div>
+      <button class="btn ghost" id="personaCancel">Cancelar</button>
+    </div>
+  </div>
+
+  <!-- Terminal -->
+  <div class="terminal" id="terminal" hidden>
+    <div class="terminal-head">
+      <div class="term-tabs" id="termTabs"></div>
+      <div class="term-actions">
+        <button class="icon-btn small" id="termNew" title="Nueva terminal">＋</button>
+        <button class="icon-btn small" id="terminalClose">✕</button>
+      </div>
+    </div>
+    <pre class="terminal-out" id="terminalOut"></pre>
+    <div class="terminal-input">
+      <span class="prompt" id="termPrompt">$</span>
+      <input id="terminalCmd" placeholder="comando…" spellcheck="false" autocomplete="off" />
+      <button class="btn tiny" id="terminalRun">↵</button>
+    </div>
+  </div>
+
+  <div class="toasts" id="toasts"></div>
+  <script src="/app.js" type="module"></script>
+</body>
+</html>

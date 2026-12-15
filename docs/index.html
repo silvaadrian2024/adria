@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Adria — tu agente de IA local</title>
+<meta name="description" content="Adria: agente de IA local con agentes, navegador automático, agenda, redes, voz, código, workflows, plugins y automejora. En tu PC, en tu móvil y en tu navegador." />
+<meta name="theme-color" content="#0a0b0e" />
+<link rel="icon" href="icon.png" />
+<style>
+  :root { --bg:#0d0d0d; --panel:#161617; --surface:#212121; --border:rgba(255,255,255,.09); --text:#f4f4f5; --muted:#96969b; --faint:#6b6b70; --lav:#d0afed; --violet:#a46cf5; --pink:#ec4899; --blue:#38a8ff; --green:#6ee7b7; }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin:0; background: radial-gradient(900px 520px at 78% -10%, rgba(164,108,245,.20), transparent 60%), radial-gradient(700px 420px at 10% -8%, rgba(56,168,255,.12), transparent 60%), var(--bg); color: var(--text); font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; line-height: 1.55; }
+  a { color: inherit; text-decoration: none; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+  header { position: sticky; top: 0; z-index: 10; backdrop-filter: blur(18px); background: rgba(13,13,13,.72); border-bottom: 1px solid var(--border); }
+  header .wrap { display: flex; align-items: center; gap: 18px; height: 64px; }
+  .logo { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 17px; }
+  .logo img { width: 32px; height: 32px; border-radius: 10px; box-shadow: 0 0 0 1px rgba(255,255,255,.1), 0 6px 18px rgba(164,108,245,.35); }
+  nav { display: flex; gap: 18px; margin-left: auto; font-size: 13.5px; color: var(--muted); flex-wrap: wrap; }
+  nav a:hover { color: var(--text); }
+  .btn { display: inline-flex; align-items: center; gap: 8px; padding: 12px 20px; border-radius: 12px; font-weight: 600; font-size: 14px; border: 1px solid var(--border); background: var(--surface); color: var(--text); transition: transform .15s, filter .15s; }
+  .btn:hover { transform: translateY(-1px); filter: brightness(1.08); }
+  .btn.primary { background: linear-gradient(135deg, #d9bcf5, #b58cf7 48%, #ec8fc4); color: #1a1024; border-color: transparent; box-shadow: 0 10px 30px rgba(164,108,245,.35); }
+  .btn.small { padding: 9px 14px; font-size: 13px; border-radius: 10px; }
+  .hero { padding: 84px 0 56px; display: grid; grid-template-columns: 1.15fr .85fr; gap: 40px; align-items: center; }
+  .badge { display: inline-flex; align-items: center; gap: 8px; font-size: 12px; color: var(--lav); border: 1px solid rgba(208,175,237,.35); background: rgba(208,175,237,.08); padding: 5px 12px; border-radius: 999px; margin-bottom: 18px; }
+  h1 { font-size: clamp(34px, 5vw, 56px); line-height: 1.05; letter-spacing: -1.5px; margin: 0 0 18px; font-weight: 750; }
+  h1 span { background: linear-gradient(135deg, #d9bcf5, #b58cf7 45%, #ec8fc4); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .lead { color: var(--muted); font-size: 17px; max-width: 560px; margin: 0 0 28px; }
+  .cta { display: flex; gap: 10px; flex-wrap: wrap; }
+  .hero-art { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+  .hero-art figure { margin: 0; background: var(--panel); border: 1px solid var(--border); border-radius: 20px; padding: 14px; text-align: center; box-shadow: 0 20px 50px rgba(0,0,0,.35); }
+  .hero-art img { width: 100%; max-width: 150px; height: auto; border-radius: 16px; display: block; margin: 0 auto 8px; }
+  .hero-art figcaption { font-size: 12px; color: var(--muted); }
+  section { padding: 56px 0; }
+  .kicker { color: var(--lav); font-size: 12px; letter-spacing: 1.4px; text-transform: uppercase; font-weight: 600; margin-bottom: 8px; }
+  h2 { font-size: clamp(24px, 3vw, 34px); letter-spacing: -.6px; margin: 0 0 10px; }
+  .sub { color: var(--muted); max-width: 640px; margin: 0 0 30px; }
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  .card { background: linear-gradient(180deg, #1b1b1d, #161617); border: 1px solid var(--border); border-radius: 18px; padding: 20px; }
+  .card .ico { width: 38px; height: 38px; border-radius: 11px; display: grid; place-items: center; background: var(--surface); font-size: 19px; margin-bottom: 12px; }
+  .card h3 { margin: 0 0 6px; font-size: 15.5px; }
+  .card p { margin: 0; color: var(--muted); font-size: 13.5px; }
+  .downloads { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+  .dl { display: flex; align-items: center; gap: 14px; background: linear-gradient(180deg, #1c1c1e, #161617); border: 1px solid var(--border); border-radius: 18px; padding: 18px; }
+  .dl .ico { width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; background: var(--surface); font-size: 22px; flex-shrink: 0; }
+  .dl h3 { margin: 0 0 3px; font-size: 15px; }
+  .dl p { margin: 0; color: var(--muted); font-size: 12.5px; }
+  .dl .btn { margin-left: auto; }
+  .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; counter-reset: s; }
+  .step { background: var(--panel); border: 1px solid var(--border); border-radius: 16px; padding: 18px; }
+  .step::before { counter-increment: s; content: counter(s); display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 8px; background: rgba(208,175,237,.16); color: var(--lav); font-weight: 700; font-size: 12px; margin-bottom: 10px; }
+  .step h3 { margin: 0 0 6px; font-size: 14px; }
+  .step p { margin: 0; color: var(--muted); font-size: 12.5px; }
+  code, pre { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+  pre { background: #111112; border: 1px solid var(--border); border-radius: 14px; padding: 14px 16px; overflow-x: auto; font-size: 12.5px; color: #d8d8dd; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip { border: 1px solid var(--border); background: var(--surface); color: var(--muted); border-radius: 999px; padding: 7px 13px; font-size: 12.5px; }
+  .changelog li { margin-bottom: 8px; color: var(--muted); font-size: 13.5px; }
+  .changelog b { color: var(--text); }
+  footer { border-top: 1px solid var(--border); padding: 28px 0 40px; color: var(--faint); font-size: 12.5px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
+  @media (max-width: 900px) { .hero { grid-template-columns: 1fr; padding-top: 48px; } .grid { grid-template-columns: repeat(2, 1fr); } .steps { grid-template-columns: repeat(2, 1fr); } nav { display: none; } }
+  @media (max-width: 600px) { .grid, .downloads, .steps { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a class="logo" href="#top"><img src="icon.png" alt="" /> Adria</a>
+    <nav>
+      <a href="#features">Características</a>
+      <a href="#descargar">Descargar</a>
+      <a href="#guia">Guía</a>
+      <a href="#plugins">Plugins</a>
+      <a href="#novedades">Novedades</a>
+    </nav>
+    <a class="btn primary small" href="Adria.apk">Descargar APK</a>
+  </div>
+</header>
+
+<main id="top">
+  <div class="wrap">
+    <section class="hero">
+      <div>
+        <div class="badge">● Local-first · Multiagente · Sin dependencias</div>
+        <h1>Tu agente de IA <span>local</span>, en tu PC, en tu móvil y en tu navegador.</h1>
+        <p class="lead">Adria trabaja por ti: construye apps y páginas web, navega solo, analiza fotos y documentos, gestiona tu agenda y redes, habla contigo y aprende de tu forma de trabajar. Tus datos se quedan en tu equipo.</p>
+        <div class="cta">
+          <a class="btn primary" href="Adria.apk">📱 Descargar APK (Android)</a>
+          <a class="btn" href="https://silva.tailf0deff.ts.net:8443/" target="_blank" rel="noopener">🌐 Abrir la app web</a>
+          <a class="btn" href="#guia">📖 Guía rápida</a>
+        </div>
+      </div>
+      <div class="hero-art">
+        <figure><img src="agents/adria.png" alt="Adria" /><figcaption>Adria · general</figcaption></figure>
+        <figure><img src="agents/nova.png" alt="Nova" /><figcaption>Nova · investigación</figcaption></figure>
+        <figure><img src="agents/forge.png" alt="Forge" /><figcaption>Forge · código</figcaption></figure>
+        <figure><img src="agents/pulse.png" alt="Pulse" /><figcaption>Pulse · agenda y redes</figcaption></figure>
+      </div>
+    </section>
+
+    <section id="features">
+      <div class="kicker">Qué hace</div>
+      <h2>Un equipo de agentes que trabaja por ti</h2>
+      <p class="sub">Todo en una sola app con la misma interfaz en escritorio, web, PWA y APK.</p>
+      <div class="grid">
+        <div class="card"><div class="ico">🤖</div><h3>Agentes con personalidad</h3><p>Adria, Nova, Forge y Pulse, más agentes personalizados que puedes crear y delegar.</p></div>
+        <div class="card"><div class="ico">🌐</div><h3>Navegador automático</h3><p>Navega, hace clic real, escribe, sube archivos, descarga y toma capturas. Visible y controlable desde la web.</p></div>
+        <div class="card"><div class="ico">🖥️</div><h3>Computer Use</h3><p>Controla toda tu PC: captura pantalla, clic, teclado, scroll y listado de ventanas.</p></div>
+        <div class="card"><div class="ico">💻</div><h3>Programación</h3><p>Editor con resaltado, pestañas, terminal, paleta de comandos, diffs y aprobaciones antes de escribir.</p></div>
+        <div class="card"><div class="ico">📎</div><h3>Archivos y multimodal</h3><p>Arrastra fotos, PDF, DOCX, PPTX, XLSX, TXT o código y los analiza al instante.</p></div>
+        <div class="card"><div class="ico">🎙️</div><h3>Voz conversacional</h3><p>Habla y escucha: modo llamada con reconocimiento y transcripción local con Whisper.</p></div>
+        <div class="card"><div class="ico">🗓️</div><h3>Agenda y redes</h3><p>Recordatorios, notificaciones y borradores/programación de publicaciones para tus redes.</p></div>
+        <div class="card"><div class="ico">👥</div><h3>Equipo y workflows</h3><p>Canales compartidos, workflows visuales con nodos y cables, triggers manuales, programados y webhook.</p></div>
+        <div class="card"><div class="ico">🧩</div><h3>22 plugins y MCP</h3><p>Skills listas para usar y conectores MCP: GitHub, Slack, Brave Search, Google Maps, GitLab, Playwright…</p></div>
+        <div class="card"><div class="ico">🧬</div><h3>Automejora</h3><p>Aprende tu perfil, crea skills y mejora su propio código con backup, tests, rollback y reinicio automático.</p></div>
+        <div class="card"><div class="ico">🔐</div><h3>Seguridad</h3><p>Permisos por modo, aprobaciones, sandbox de comandos, auditoría, checkpoints y multijugador con roles.</p></div>
+        <div class="card"><div class="ico">📱</div><h3>En todos lados</h3><p>App de escritorio, PWA instalable, APK Android, extensión de Chrome, Telegram y acceso por Tailscale.</p></div>
+      </div>
+    </section>
+
+    <section id="descargar">
+      <div class="kicker">Descargar</div>
+      <h2>Elige cómo usarlo</h2>
+      <p class="sub">La APK y la PWA cargan la misma interfaz y comparten sesiones, agentes y datos con tu PC.</p>
+      <div class="downloads">
+        <div class="dl"><div class="ico">📱</div><div><h3>APK Android</h3><p>Android 7+ · 20 KB · firma de depuración</p></div><a class="btn primary small" href="Adria.apk">Descargar</a></div>
+        <div class="dl"><div class="ico">🌐</div><div><h3>App web / PWA</h3><p>Instálala desde Chrome con «Añadir a pantalla de inicio»</p></div><a class="btn small" href="https://silva.tailf0deff.ts.net:8443/" target="_blank" rel="noopener">Abrir</a></div>
+        <div class="dl"><div class="ico">🧩</div><div><h3>Extensión Chrome</h3><p>Carpeta <code>extension/</code> · cargar desempaquetada</p></div><span class="chip">Incluida</span></div>
+        <div class="dl"><div class="ico">✈️</div><div><h3>Telegram</h3><p>Bot propio con aprobaciones y comandos</p></div><span class="chip">Configura tu token</span></div>
+      </div>
+    </section>
+
+    <section id="guia">
+      <div class="kicker">Guía rápida</div>
+      <h2>De cero a trabajar en 4 pasos</h2>
+      <div class="steps">
+        <div class="step"><h3>Enciende la PC</h3><p>Adria corre en tu ordenador con Node 24 y Tailscale. Acceso directo «Adria» o <code>node src/index.js app</code>.</p></div>
+        <div class="step"><h3>Abre el enlace</h3><p>En el móvil abre la URL de Tailscale y elige «Instalar aplicación», o descarga la APK.</p></div>
+        <div class="step"><h3>Pide lo que quieras</h3><p>Escribe o habla: «haz una página web para mi negocio», «resume este PDF», «revisa mi agenda».</p></div>
+        <div class="step"><h3>Desde la terminal</h3><p><code>adria "construye una app de notas"</code> o <code>adria --yes "..."</code> para trabajo autónomo.</p></div>
+      </div>
+      <pre>adria                         # conversación interactiva
+adria "crea una landing page"  # un turno
+adria --yes "haz una app..."   # autónomo, sin preguntar
+adria serve                    # API + UI
+adria doctor                   # diagnóstico</pre>
+    </section>
+
+    <section id="plugins">
+      <div class="kicker">Plugins</div>
+      <h2>Amplía a Adria en un clic</h2>
+      <p class="sub">13 skills (investigación, SEO, emails, datos, presentaciones, negociación, finanzas, guiones, diseño, idiomas…) y 9 conectores MCP.</p>
+      <div class="chips">
+        <span class="chip">Investigación web</span><span class="chip">Redacción SEO</span><span class="chip">Análisis de datos</span><span class="chip">Negociación</span><span class="chip">Guiones de vídeo</span><span class="chip">Profesor de idiomas</span><span class="chip">GitHub MCP</span><span class="chip">Archivos MCP</span><span class="chip">Memoria MCP</span><span class="chip">Playwright MCP</span><span class="chip">Brave Search MCP</span><span class="chip">Slack MCP</span><span class="chip">Google Maps MCP</span><span class="chip">GitLab MCP</span>
+      </div>
+    </section>
+
+    <section id="novedades">
+      <div class="kicker">Novedades</div>
+      <h2>Últimos cambios</h2>
+      <ul class="changelog">
+        <li><b>Voz corregida:</b> respaldo con grabadora + transcripción local (ffmpeg + faster-whisper) para APK y WebView.</li>
+        <li><b>Más plugins:</b> catálogo ampliado a 22 (skills y conectores MCP).</li>
+        <li><b>Automejora de código:</b> propone cambios, hace backup, ejecuta tests y se reinicia sola.</li>
+        <li><b>Workflows visuales</b> con nodos, cables, triggers programados y webhook.</li>
+        <li><b>Multijugador</b> con invitados y roles, auditoría y checkpoints restaurables.</li>
+        <li><b>Navegador</b> con perfil persistente, descargas y subida de archivos.</li>
+      </ul>
+    </section>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;width:100%">
+    <span>Adria · agente de IA local · hecho para trabajar por ti</span>
+    <span>Tus datos se quedan en tu equipo.</span>
+  </div>
+</footer>
+</body>
+</html>

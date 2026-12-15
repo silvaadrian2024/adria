@@ -1,0 +1,39 @@
+{
+  "name": "adria",
+  "version": "1.0.0",
+  "description": "Adria — agente de IA local multi-proveedor con herramientas, permisos, sesiones, skills, MCP y subagentes.",
+  "type": "module",
+  "private": true,
+  "bin": {
+    "adria": "./src/index.js"
+  },
+  "main": "./src/index.js",
+  "engines": {
+    "node": ">=22.5.0"
+  },
+  "scripts": {
+    "start": "node src/index.js",
+    "dev": "node --watch src/index.js",
+    "serve": "node src/index.js serve",
+    "app": "node src/index.js app",
+    "telegram": "node src/index.js telegram",
+    "shortcut": "powershell -ExecutionPolicy Bypass -File scripts/create-shortcut.ps1",
+    "doctor": "node src/index.js doctor",
+    "test": "node --test",
+    "check": "node --check src/index.js",
+    "deploy": "wrangler deploy",
+    "preview": "wrangler dev"
+  },
+  "keywords": [
+    "agent",
+    "ai",
+    "llm",
+    "deepseek",
+    "ollama",
+    "mcp"
+  ],
+  "license": "MIT",
+  "devDependencies": {
+    "wrangler": "^4.173.1"
+  }
+}

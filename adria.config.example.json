@@ -1,0 +1,72 @@
+{
+  "workspace": ".",
+  "defaultProvider": "deepseek",
+  "providers": {
+    "deepseek": {
+      "type": "openai",
+      "baseUrl": "https://api.deepseek.com/v1",
+      "model": "deepseek-chat",
+      "apiKeyEnv": "DEEPSEEK_API_KEY"
+    },
+    "openai": {
+      "type": "openai",
+      "baseUrl": "https://api.openai.com/v1",
+      "model": "gpt-4.1-mini",
+      "apiKeyEnv": "OPENAI_API_KEY"
+    },
+    "ollama": {
+      "type": "openai",
+      "baseUrl": "http://127.0.0.1:11434/v1",
+      "model": "qwen2.5-coder:7b",
+      "apiKeyEnv": null
+    },
+    "openrouter": {
+      "type": "openai",
+      "baseUrl": "https://openrouter.ai/api/v1",
+      "model": "deepseek/deepseek-chat",
+      "apiKeyEnv": "OPENROUTER_API_KEY"
+    }
+  },
+  "permissions": {
+    "mode": "ask",
+    "allowOutsideWorkspace": false
+  },
+  "limits": {
+    "maxSteps": 30,
+    "maxHistory": 60,
+    "maxTokens": 8192,
+    "temperature": 0.3,
+    "shellTimeoutMs": 120000,
+    "maxToolOutputBytes": 200000
+  },
+  "server": {
+    "host": "127.0.0.1",
+    "port": 4141,
+    "token": null
+  },
+  "skills": {
+    "dirs": ["./skills"]
+  },
+  "mcp": {
+    "servers": {}
+  },
+  "terminal": {
+    "shell": null,
+    "args": null
+  },
+  "telegram": {
+    "enabled": false,
+    "tokenEnv": "TELEGRAM_ADRIA_TOKEN",
+    "token": null,
+    "chatIds": [],
+    "notify": true
+  },
+  "browser": {
+    "enabled": true,
+    "headless": true,
+    "executable": null
+  },
+  "social": {
+    "accounts": {}
+  }
+}

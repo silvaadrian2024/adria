@@ -1,0 +1,14 @@
+{
+  "manifest_version": 3,
+  "name": "Adria · Agente IA",
+  "version": "1.0.0",
+  "description": "Habla con tu Adria sobre la página que estás viendo.",
+  "action": {
+    "default_title": "Adria",
+    "default_popup": "popup.html",
+    "default_icon": { "192": "icon-192.png" }
+  },
+  "icons": { "192": "icon-192.png" },
+  "permissions": ["activeTab", "scripting", "storage"],
+  "host_permissions": ["http://*/*", "https://*/*"]
+}
