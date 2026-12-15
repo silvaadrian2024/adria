@@ -1455,11 +1455,26 @@ async function loadPlugins() {
       });
       foot.append(cat, spacer, btn);
       card.append(top, desc, foot);
+      card.dataset.search = `${p.name} ${p.tagline} ${p.description} ${p.category} ${p.type === "mcp" ? "mcp conector" : "skill"}`.toLowerCase();
       box.append(card);
     }
+    applyPluginFilter();
   } catch (error) {
     toast(error.message, "error");
   }
+}
+
+function applyPluginFilter() {
+  const q = ($("#pluginFilter")?.value || "").trim().toLowerCase();
+  const cards = $$("#pluginList .plugin-card");
+  let visible = 0;
+  for (const card of cards) {
+    const match = !q || card.dataset.search.includes(q);
+    card.hidden = !match;
+    if (match) visible += 1;
+  }
+  const empty = $("#pluginEmpty");
+  if (empty) empty.hidden = visible > 0 || cards.length === 0;
 }
 
 async function loadMembers() {
@@ -1564,6 +1579,38 @@ function renderSettings() {
     row.append(k, v);
     return row;
   };
+  const hasKey = info.providers.some((p) => p.auth);
+  const steps = [
+    { done: hasKey, text: hasKey ? "Proveedor de IA configurado" : "Configura una clave de proveedor (OpenAI, DeepSeek, OpenRouter…) u Ollama local" },
+    { done: state.sessions.length > 0, text: state.sessions.length ? "Conversación iniciada" : "Escribe tu primer mensaje a un agente" },
+    { done: info.skills.length > 0, text: info.skills.length ? `${info.skills.length} skills disponibles` : "Instala una skill o plugin desde el Marketplace" },
+    { done: info.mcpTools.length > 0, text: info.mcpTools.length ? `${info.mcpTools.length} herramientas MCP conectadas` : "Conecta un MCP (GitHub, Slack, Playwright…)" },
+  ];
+  const doneCount = steps.filter((s) => s.done).length;
+  const onboarding = document.createElement("div");
+  onboarding.className = "onboarding";
+  const obTitle = document.createElement("h4");
+  obTitle.textContent = `Primeros pasos · ${doneCount}/${steps.length}`;
+  onboarding.append(obTitle);
+  for (const step of steps) {
+    const row = document.createElement("div");
+    row.className = `ob-item${step.done ? " done" : ""}`;
+    const mark = document.createElement("span");
+    mark.className = "ob-mark";
+    mark.textContent = step.done ? "✓" : "○";
+    const text = document.createElement("span");
+    text.textContent = step.text;
+    row.append(mark, text);
+    onboarding.append(row);
+  }
+  const bar = document.createElement("div");
+  bar.className = "ob-bar";
+  const fill = document.createElement("i");
+  fill.style.width = `${Math.round((doneCount / steps.length) * 100)}%`;
+  bar.append(fill);
+  onboarding.append(bar);
+  body.append(onboarding);
+
   body.append(kv("Workspace", info.workspace));
   body.append(kv("Modelo", `${info.provider}:${info.model}`));
   body.append(kv("Modo", info.mode));
@@ -3836,6 +3883,7 @@ function bind() {
   $("#codeReview").addEventListener("click", () => reviewCode());
   $("#codeRestart").addEventListener("click", () => restartAdria());
   $("#pluginsRefresh").addEventListener("click", () => loadPlugins());
+  $("#pluginFilter")?.addEventListener("input", applyPluginFilter);
 
   $("#terminalToggle").addEventListener("click", toggleTerminal);
   $("#terminalClose").addEventListener("click", () => {

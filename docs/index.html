@@ -6,6 +6,9 @@
 <title>Adria — tu agente de IA local</title>
 <meta name="description" content="Adria: agente de IA local con agentes, navegador automático, agenda, redes, voz, código, workflows, plugins y automejora. En tu PC, en tu móvil y en tu navegador." />
 <meta name="theme-color" content="#0a0b0e" />
+<meta property="og:title" content="Adria — tu agente de IA local" />
+<meta property="og:description" content="Agentes, navegador automático, voz, código, workflows y plugins. Tus datos se quedan en tu equipo." />
+<meta property="og:type" content="website" />
 <link rel="icon" href="icon.png" />
 <style>
   :root { --bg:#0d0d0d; --panel:#161617; --surface:#212121; --border:rgba(255,255,255,.09); --text:#f4f4f5; --muted:#96969b; --faint:#6b6b70; --lav:#d0afed; --violet:#a46cf5; --pink:#ec4899; --blue:#38a8ff; --green:#6ee7b7; }
@@ -61,6 +64,20 @@
   .changelog li { margin-bottom: 8px; color: var(--muted); font-size: 13.5px; }
   .changelog b { color: var(--text); }
   footer { border-top: 1px solid var(--border); padding: 28px 0 40px; color: var(--faint); font-size: 12.5px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
+  .shots { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .shots figure { margin: 0; background: var(--panel); border: 1px solid var(--border); border-radius: 18px; padding: 10px; box-shadow: 0 20px 50px rgba(0,0,0,.3); }
+  .shots img { width: 100%; border-radius: 12px; display: block; border: 1px solid var(--border); }
+  .shots figcaption { color: var(--muted); font-size: 12.5px; padding: 9px 4px 2px; }
+  .cmp { width: 100%; border-collapse: collapse; font-size: 13.5px; background: var(--panel); border: 1px solid var(--border); border-radius: 16px; overflow: hidden; }
+  .cmp th, .cmp td { padding: 10px 14px; border-bottom: 1px solid var(--border); text-align: left; }
+  .cmp th { color: var(--lav); font-weight: 600; background: #1b1b1d; }
+  .cmp td:first-child { color: var(--muted); }
+  .faq details { background: var(--panel); border: 1px solid var(--border); border-radius: 14px; padding: 14px 16px; margin-bottom: 8px; }
+  .faq summary { cursor: pointer; font-weight: 600; }
+  .faq p { margin: 8px 0 0; color: var(--muted); font-size: 13.5px; }
+  footer a { color: var(--muted); }
+  footer a:hover { color: var(--lav); }
+  @media (max-width: 700px) { .shots { grid-template-columns: 1fr; } }
   @media (max-width: 900px) { .hero { grid-template-columns: 1fr; padding-top: 48px; } .grid { grid-template-columns: repeat(2, 1fr); } .steps { grid-template-columns: repeat(2, 1fr); } nav { display: none; } }
   @media (max-width: 600px) { .grid, .downloads, .steps { grid-template-columns: 1fr; } }
 </style>
@@ -158,6 +175,43 @@ adria doctor                   # diagnóstico</pre>
       </div>
     </section>
 
+    <section id="capturas">
+      <div class="kicker">Capturas</div>
+      <h2>Así se ve Adria</h2>
+      <p class="sub">Misma interfaz en escritorio, web, PWA y APK. Diseño grafito con acentos lavanda.</p>
+      <div class="shots">
+        <figure><img src="ui-desktop.png" alt="Adria escritorio" loading="lazy" /><figcaption>Chat con agentes, herramientas y panel de archivos</figcaption></figure>
+        <figure><img src="ui-browser.png" alt="Navegador automático de Adria" loading="lazy" /><figcaption>Navegador automático visible y controlable desde la web</figcaption></figure>
+      </div>
+    </section>
+
+    <section id="comparar">
+      <div class="kicker">Comparativa</div>
+      <h2>¿Por qué Adria?</h2>
+      <table class="cmp">
+        <tr><th>Capacidad</th><th>Adria</th><th>OpenBot</th></tr>
+        <tr><td>Local-first (tus datos en tu PC)</td><td>✅</td><td>✅</td></tr>
+        <tr><td>Agentes con tools reales + subagentes</td><td>✅</td><td>✅</td></tr>
+        <tr><td>Navegador automático visible en la web</td><td>✅</td><td>✅</td></tr>
+        <tr><td>Computer Use de escritorio</td><td>✅</td><td>✅</td></tr>
+        <tr><td>Voz conversacional con Whisper local</td><td>✅</td><td>✅</td></tr>
+        <tr><td>Workflows visuales + triggers por webhook/horario</td><td>✅</td><td>✅</td></tr>
+        <tr><td>Agenda personal y gestión de redes</td><td>✅</td><td>—</td></tr>
+        <tr><td>Automejora de skills y de su propio código</td><td>✅</td><td>—</td></tr>
+        <tr><td>Multijugador con invitados y roles</td><td>✅</td><td>✅</td></tr>
+        <tr><td>Dependencias npm</td><td>0</td><td>Electron</td></tr>
+      </table>
+    </section>
+
+    <section id="faq" class="faq">
+      <div class="kicker">Preguntas</div>
+      <h2>Dudas frecuentes</h2>
+      <details open><summary>¿Dónde están mis datos?</summary><p>En tu ordenador: sesiones, memoria, agenda, archivos y perfiles del navegador viven en la carpeta de Adria. La web solo es la presentación.</p></details>
+      <details><summary>¿Necesito pagar algo para usar la web pública?</summary><p>No. La web pública es informativa. Tu agente usa tus propias claves (DeepSeek, OpenAI, OpenRouter u Ollama local) o los CLI que ya tengas.</p></details>
+      <details><summary>¿Cómo lo uso desde el móvil?</summary><p>Con Tailscale conectado en ambos dispositivos, abre la URL de tu PC en Chrome e instala la PWA, o descarga la APK desde esta página.</p></details>
+      <details><summary>¿Puedo hablarle por voz?</summary><p>Sí: modo conversación con botón 📞. Si el navegador no tiene reconocimiento, graba y Adria transcribe en tu PC con Whisper.</p></details>
+    </section>
+
     <section id="novedades">
       <div class="kicker">Novedades</div>
       <h2>Últimos cambios</h2>
@@ -176,7 +230,7 @@ adria doctor                   # diagnóstico</pre>
 <footer>
   <div class="wrap" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;width:100%">
     <span>Adria · agente de IA local · hecho para trabajar por ti</span>
-    <span>Tus datos se quedan en tu equipo.</span>
+    <span><a href="https://github.com/silvaadrian2024/adria" target="_blank" rel="noopener">GitHub</a> · <a href="https://adria-web.gabito-barber-publish.workers.dev" target="_blank" rel="noopener">Cloudflare</a> · Tus datos se quedan en tu equipo.</span>
   </div>
 </footer>
 </body>
